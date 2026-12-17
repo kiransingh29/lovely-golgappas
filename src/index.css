@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes floatPuri {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
+}
+
+@keyframes floatPuriAlt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(6deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-3deg);
+  }
+}
+
+@keyframes floatPuriMobile {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+
+@keyframes floatPuriAltMobile {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(6deg);
+  }
+  50% {
+    transform: translateY(6px) rotate(-3deg);
+  }
+}
+
+.animate-puri-slow {
+  animation: floatPuriMobile 4.5s ease-in-out infinite;
+}
+
+.animate-puri-alt {
+  animation: floatPuriAltMobile 5.2s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .animate-puri-slow {
+    animation: floatPuri 4.5s ease-in-out infinite;
+  }
+
+  .animate-puri-alt {
+    animation: floatPuriAlt 5.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-puri-slow,
+  .animate-puri-alt {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
